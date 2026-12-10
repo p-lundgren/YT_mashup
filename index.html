@@ -151,7 +151,7 @@ body.view .vbar{display:flex;justify-content:center;margin-top:clamp(14px,2.5vw,
 {
 const $=id=>document.getElementById(id);
 const D=['A','B'];
-const S={A:{id:'aqz-KE-bpKQ',v:80,m:false,s:0,y:0,r:false},B:{id:'jfKfPfyJRdk',v:50,m:false,s:0,y:0,r:false},x:50,lk:false};
+const S={A:{id:'aqz-KE-bpKQ',v:80,m:false,s:0,y:0,r:false},B:{id:'eRsGyueVLvQ',v:50,m:false,s:0,y:0,r:false},x:50,lk:false};
 const P={A:null,B:null},ready={A:false,B:false};
 let apiReady=false,view=false,playing=false,primed=false,busy=false,delayT=null;
 
@@ -364,6 +364,7 @@ $('copy').addEventListener('click',()=>{updateLink();copy(shareUrl(true),'Share 
 $('copyEdit').addEventListener('click',()=>copy(shareUrl(false),'Edit link copied. It opens this editor with the same mix.'));
 $('preview').addEventListener('click',()=>{location.href=shareUrl(true)});
 
+window.mixer={P,S,startOf};
 readState();
 if(view)document.body.classList.add('view');
 xf.value=S.x;setPlaying(false);
