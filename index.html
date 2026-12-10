@@ -150,7 +150,7 @@ body.view .vbar{display:flex;justify-content:center;margin-top:clamp(14px,2.5vw,
 <div class="xf"><span class="la">A</span><input type="range" id="xf" min="0" max="100" value="50" aria-label="Crossfader"><span class="lb">B</span></div>
 <button type="button" id="center">Center</button>
 <div class="lock"><label><input type="checkbox" id="lk"> Line up the sync points</label><span id="lkInfo">Deck B's start is worked out from deck A's start, so both sync points play at the same moment.</span></div>
-<div class="lock ending"><label for="fd">Fade to black over</label><input type="text" id="fd" inputmode="decimal" value="3" aria-label="Fade duration in seconds"><span>seconds at the end. Set "End at" on either deck; the other deck's end is worked out so both clips stop on the same frame.</span></div>
+<div class="lock ending"><label for="fd">Fade to black over</label><input type="text" id="fd" inputmode="decimal" value="3" aria-label="Fade duration in seconds"><b style="font-weight:600">seconds</b><span>Set "End at" on either deck and the other deck's end is worked out, so both clips stop together.</span></div>
 <div class="share">
 <button type="button" id="copy" class="go" style="--c:var(--ink);color:var(--bg)">Copy share link</button>
 <input type="text" id="link" readonly aria-label="Share link">
