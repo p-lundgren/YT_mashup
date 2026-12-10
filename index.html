@@ -69,6 +69,17 @@ input[type=range]::-moz-range-thumb{width:22px;height:34px;border-radius:5px;bac
 .msg{grid-column:1/-1;font-size:14px;color:var(--mute);min-height:1.5em}
 .note{color:var(--mute);font-size:14px;margin:14px 0 0;max-width:80ch}
 .vonly,.vbar{display:none}
+.fade{position:absolute;inset:0;background:#000;opacity:var(--k,0);pointer-events:none;z-index:3}
+.ending input{width:5em;flex:none;min-height:40px;padding:6px 10px;font-size:16px;font:16px Archivo,system-ui,sans-serif;border-radius:9px;border:1px solid var(--edge);background:var(--well);color:var(--ink)}
+.scrub{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:12px;margin-top:16px;font-size:14px;font-variant-numeric:tabular-nums;color:var(--mute)}
+.scrub input{--c:var(--ink)}
+.wrow{display:none;align-items:center;gap:8px;color:#bdbdbd}
+.vic{width:18px;height:18px;flex:none}
+body.view .wrow{display:flex}
+body.view .wrap{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center}
+body.view .scrub{color:#9a9a9a;margin-top:clamp(14px,2vw,24px)}
+body.view .scrub input{--c:#d8d8d8}
+
 @media(max-width:760px){.decks{grid-template-columns:minmax(0,1fr)}.console{grid-template-columns:minmax(0,1fr)}}
 
 /* viewer mode: what a share link opens */
@@ -78,12 +89,12 @@ body.view .wrap{max-width:none;padding:clamp(12px,2vw,28px) clamp(10px,2vw,28px)
 body.view .decks{gap:clamp(8px,1.4vw,20px)}
 body.view .deck{background:none;border:0;padding:0;gap:4px}
 body.view .screen{border-radius:4px}
-body.view .vonly{display:block}
-body.view .thin{--c:#d8d8d8;height:28px;margin:0 2px}
-body.view .thin::-webkit-slider-runnable-track{height:3px;border:0;background:linear-gradient(90deg,#d8d8d8 var(--p,50%),#3a3a3a var(--p,50%))}
-body.view .thin::-moz-range-track{height:3px;border:0;background:linear-gradient(90deg,#d8d8d8 var(--p,50%),#3a3a3a var(--p,50%))}
-body.view .thin::-webkit-slider-thumb{width:12px;height:12px;margin-top:-4.5px;border-radius:50%;background:#f2f2f2;border:0;box-shadow:none}
-body.view .thin::-moz-range-thumb{width:12px;height:12px;border-radius:50%;background:#f2f2f2;border:0}
+.thin{height:28px}
+body.view .thin{--c:#d8d8d8}
+.thin::-webkit-slider-runnable-track{height:3px;border:0;background:linear-gradient(90deg,var(--c) var(--p,0%),color-mix(in srgb,var(--c) 25%,transparent) var(--p,0%))}
+.thin::-moz-range-track{height:3px;border:0;background:linear-gradient(90deg,var(--c) var(--p,0%),color-mix(in srgb,var(--c) 25%,transparent) var(--p,0%))}
+.thin::-webkit-slider-thumb{width:12px;height:12px;margin-top:-4.5px;border-radius:50%;background:var(--c);border:0;box-shadow:none}
+.thin::-moz-range-thumb{width:12px;height:12px;border-radius:50%;background:var(--c);border:0}
 body.view .vbar{display:flex;justify-content:center;margin-top:clamp(14px,2.5vw,32px)}
 .poster{position:absolute;inset:0;background:#000 center/cover no-repeat;cursor:pointer;z-index:2;transition:opacity .4s}
 .poster.gone{opacity:0;pointer-events:none}
@@ -103,30 +114,31 @@ body.view .vbar{display:flex;justify-content:center;margin-top:clamp(14px,2.5vw,
 <section class="decks">
 <div class="deck A" data-d="A">
 <div class="tag eonly"><b>A</b><span id="tA">Deck A</span></div>
-<div class="screen"><div id="pA" class="empty">Paste a YouTube link below</div></div>
-<input type="range" class="thin vonly" id="wA" min="0" max="100" aria-label="Left video volume">
+<div class="screen"><div id="pA" class="empty">Paste a YouTube link below</div><i class="fade"></i></div>
+<div class="wrow vonly"><svg class="vic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><input type="range" class="thin" id="wA" min="0" max="100" aria-label="Left video volume"></div>
 <form class="load eonly" id="fA"><input type="text" id="uA" placeholder="YouTube link or video id" autocomplete="off" aria-label="Deck A video"><button class="go" type="submit">Load</button></form>
 <div class="vol eonly"><button type="button" class="mute" id="mA" aria-pressed="false">Mute</button><input type="range" id="vA" min="0" max="100" aria-label="Deck A volume"><output id="oA">80</output></div>
 <div class="times eonly">
 <label for="sA">Start at</label><input type="text" id="sA" inputmode="numeric" placeholder="0:00"><button type="button" data-mark="s" data-d="A">Use current time</button>
 <label for="yA">Sync point</label><input type="text" id="yA" inputmode="numeric" placeholder="0:00"><button type="button" data-mark="y" data-d="A">Use current time</button>
+<label for="eA">End at</label><input type="text" id="eA" inputmode="numeric" placeholder="end"><button type="button" data-mark="e" data-d="A">Use current time</button>
 </div>
-<div class="fxrow eonly"><button type="button" class="fx" id="rA" aria-pressed="false">Old radio</button><small>adds hiss and crackle over this deck</small></div>
 </div>
 <div class="deck B" data-d="B">
 <div class="tag eonly"><b>B</b><span id="tB">Deck B</span></div>
-<div class="screen"><div id="pB" class="empty">Paste a YouTube link below</div></div>
-<input type="range" class="thin vonly" id="wB" min="0" max="100" aria-label="Right video volume">
+<div class="screen"><div id="pB" class="empty">Paste a YouTube link below</div><i class="fade"></i></div>
+<div class="wrow vonly"><svg class="vic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><input type="range" class="thin" id="wB" min="0" max="100" aria-label="Right video volume"></div>
 <form class="load eonly" id="fB"><input type="text" id="uB" placeholder="YouTube link or video id" autocomplete="off" aria-label="Deck B video"><button class="go" type="submit">Load</button></form>
 <div class="vol eonly"><button type="button" class="mute" id="mB" aria-pressed="false">Mute</button><input type="range" id="vB" min="0" max="100" aria-label="Deck B volume"><output id="oB">50</output></div>
 <div class="times eonly">
 <label for="sB">Start at</label><input type="text" id="sB" inputmode="numeric" placeholder="0:00"><button type="button" data-mark="s" data-d="B">Use current time</button>
 <label for="yB">Sync point</label><input type="text" id="yB" inputmode="numeric" placeholder="0:00"><button type="button" data-mark="y" data-d="B">Use current time</button>
+<label for="eB">End at</label><input type="text" id="eB" inputmode="numeric" placeholder="end"><button type="button" data-mark="e" data-d="B">Use current time</button>
 </div>
-<div class="fxrow eonly"><button type="button" class="fx" id="rB" aria-pressed="false">Old radio</button><small>adds hiss and crackle over this deck</small></div>
 </div>
 </section>
 
+<div class="scrub"><output id="tNow">0:00</output><input type="range" class="thin" id="scr" min="0" max="100" step="0.1" value="0" aria-label="Position in both clips"><output id="tLen">0:00</output></div>
 <div class="vbar"><button type="button" class="pp" id="vpp" aria-label="Play"></button></div>
 
 <section class="console eonly">
@@ -138,6 +150,7 @@ body.view .vbar{display:flex;justify-content:center;margin-top:clamp(14px,2.5vw,
 <div class="xf"><span class="la">A</span><input type="range" id="xf" min="0" max="100" value="50" aria-label="Crossfader"><span class="lb">B</span></div>
 <button type="button" id="center">Center</button>
 <div class="lock"><label><input type="checkbox" id="lk"> Line up the sync points</label><span id="lkInfo">Deck B's start is worked out from deck A's start, so both sync points play at the same moment.</span></div>
+<div class="lock ending"><label for="fd">Fade to black over</label><input type="text" id="fd" inputmode="decimal" value="3" aria-label="Fade duration in seconds"><span>seconds at the end. Set "End at" on either deck; the other deck's end is worked out so both clips stop on the same frame.</span></div>
 <div class="share">
 <button type="button" id="copy" class="go" style="--c:var(--ink);color:var(--bg)">Copy share link</button>
 <input type="text" id="link" readonly aria-label="Share link">
@@ -146,16 +159,17 @@ body.view .vbar{display:flex;justify-content:center;margin-top:clamp(14px,2.5vw,
 </div>
 <div class="msg" id="msg" aria-live="polite"></div>
 </section>
-<p class="note eonly">Both clips buffer first and then start together, and the page nudges deck B back if it drifts. The share link opens a clean black player with just the videos, volume and play. The old radio effect is laid over the sound, because YouTube doesn't let pages filter the video's own audio.</p>
+<p class="note eonly">Both clips buffer first and then start together, and the page nudges deck B back if it drifts. The share link opens a clean black player with just the videos, volume, a shared scrub bar and play.</p>
 </div>
 
 <script>
 {
 const $=id=>document.getElementById(id);
 const D=['A','B'];
-const S={A:{id:'aqz-KE-bpKQ',v:80,m:false,s:0,y:0,r:false},B:{id:'eRsGyueVLvQ',v:50,m:false,s:0,y:0,r:false},x:50,lk:false};
+const S={A:{id:'aqz-KE-bpKQ',v:80,m:false,s:0,y:0},B:{id:'eRsGyueVLvQ',v:50,m:false,s:0,y:0},x:50,lk:false,ea:0,fd:3};
 const P={A:null,B:null},ready={A:false,B:false};
-let apiReady=false,view=false,playing=false,primed=false,busy=false,delayT=null;
+let apiReady=false,view=false,playing=false,primed=false,busy=false,ended=false,dragging=false,fadeK=1;
+const delayT={A:null,B:null};
 
 const parseId=t=>{
   t=(t||'').trim();
@@ -171,7 +185,7 @@ const parseId=t=>{
   }catch(e){return null}
 };
 const toSec=t=>{
-  t=String(t||'').trim();if(!t)return 0;
+  t=String(t||'').trim().replace(',','.');if(!t)return 0;
   if(/^\d+(\.\d+)?$/.test(t))return+t;
   const m=t.match(/^(?:(\d+)h)?(?:(\d+)m)?(?:(\d+)s)?$/);
   if(m&&(m[1]||m[2]||m[3]))return(+m[1]||0)*3600+(+m[2]||0)*60+(+m[3]||0);
@@ -180,14 +194,26 @@ const toSec=t=>{
 };
 const fmt=s=>{
   const neg=s<0;s=Math.abs(s||0);
-  const t=Math.round(s*10)/10,h=Math.floor(t/3600),m=Math.floor(t%3600/60),x=t%60;
-  let sec=(Number.isInteger(x)?String(x):x.toFixed(1)).padStart(Number.isInteger(x)?2:4,'0');
+  const t=Math.round(s*10)/10,h=Math.floor(t/3600),m=Math.floor(t%3600/60),x=Math.round(t%60*10)/10;
+  const sec=(Number.isInteger(x)?String(x):x.toFixed(1)).padStart(Number.isInteger(x)?2:4,'0');
   return (neg?'-':'')+(h?`${h}:${String(m).padStart(2,'0')}:${sec}`:`${m}:${sec}`);
 };
+const clock=s=>{s=Math.max(0,Math.floor(s||0));const h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=String(s%60).padStart(2,'0');return h?`${h}:${String(m).padStart(2,'0')}:${x}`:`${m}:${x}`};
 const r1=n=>Math.round(n*10)/10;
 
-/* start times: when the sync points are locked, B follows A */
+/* ---- the mix timeline: t=0 is the moment both clips start ---- */
 const startOf=d=>d=='A'||!S.lk?S[d].s:S.A.s+(S.B.y-S.A.y);
+const endOf=d=>S.ea?S.ea-startOf('A')+startOf(d):0;
+const live=()=>D.filter(d=>P[d]&&ready[d]&&S[d].id);
+const master=()=>live().includes('A')?'A':'B';
+const state=d=>{try{return P[d].getPlayerState()}catch(e){return -1}};
+const now=d=>{try{return P[d].getCurrentTime()}catch(e){return 0}};
+const mixTime=()=>{const m=master();return P[m]&&ready[m]?now(m)-startOf(m):0};
+const mixLen=()=>{
+  if(S.ea)return Math.max(0,S.ea-startOf('A'));
+  const l=live().map(d=>{let u=0;try{u=P[d].getDuration()}catch(e){}return u>0?u-startOf(d):Infinity});
+  const m=Math.min(...l);return isFinite(m)?Math.max(0,m):0;
+};
 
 /* ---- share state ---- */
 const toQuery=v=>{
@@ -195,8 +221,8 @@ const toQuery=v=>{
   q.set('a',S.A.id||'');q.set('b',S.B.id||'');q.set('va',S.A.v);q.set('vb',S.B.v);
   if(S.A.s)q.set('sa',r1(S.A.s));if(S.B.s)q.set('sb',r1(S.B.s));
   if(S.A.y)q.set('ya',r1(S.A.y));if(S.B.y)q.set('yb',r1(S.B.y));
-  if(S.lk)q.set('lk',1);if(S.x!=50)q.set('x',S.x);
-  if(S.A.m)q.set('ma',1);if(S.B.m)q.set('mb',1);if(S.A.r)q.set('ra',1);if(S.B.r)q.set('rb',1);
+  if(S.lk)q.set('lk',1);if(S.ea)q.set('ea',r1(S.ea));if(S.ea)q.set('fd',r1(S.fd));
+  if(S.x!=50)q.set('x',S.x);if(S.A.m)q.set('ma',1);if(S.B.m)q.set('mb',1);
   if(v)q.set('view',1);
   return q;
 };
@@ -210,62 +236,48 @@ const readState=()=>{
   S.A.v=Math.round(n(q.get('va'),80,100));S.B.v=Math.round(n(q.get('vb'),80,100));
   S.A.s=n(q.get('sa'),0,1e6);S.B.s=n(q.get('sb'),0,1e6);
   S.A.y=n(q.get('ya'),0,1e6);S.B.y=n(q.get('yb'),0,1e6);
-  S.lk=q.get('lk')=='1';S.x=Math.round(n(q.get('x'),50,100));
-  S.A.m=q.get('ma')=='1';S.B.m=q.get('mb')=='1';S.A.r=q.get('ra')=='1';S.B.r=q.get('rb')=='1';
+  S.lk=q.get('lk')=='1';S.ea=n(q.get('ea'),0,1e6);S.fd=n(q.get('fd'),3,60);
+  S.x=Math.round(n(q.get('x'),50,100));S.A.m=q.get('ma')=='1';S.B.m=q.get('mb')=='1';
 };
 const base=()=>location.href.split(/[?#]/)[0];
 const shareUrl=v=>base()+'?'+toQuery(v);
-const updateLink=()=>{$('link').value=shareUrl(true);try{history.replaceState(null,'',view?shareUrl(true):shareUrl(false))}catch(e){}};
+const updateLink=()=>{$('link').value=shareUrl(true);try{history.replaceState(null,'',shareUrl(view))}catch(e){}};
 const msg=t=>{$('msg').textContent=t};
 
-/* ---- old radio overlay (Web Audio noise; YouTube's own audio can't be routed through filters) ---- */
-let ac=null,noiseBuf=null;const R={A:null,B:null};
-const audio=()=>{
-  if(ac)return ac;
-  try{ac=new (window.AudioContext||window.webkitAudioContext)()}catch(e){return null}
-  const len=ac.sampleRate*2;noiseBuf=ac.createBuffer(1,len,ac.sampleRate);
-  const ch=noiseBuf.getChannelData(0);
-  for(let i=0;i<len;i++){let v=(Math.random()*2-1)*.35;if(Math.random()<.0004)v+=(Math.random()<.5?-1:1)*(.6+Math.random()*.4);ch[i]=v}
-  return ac;
-};
-const radioOn=d=>{
-  const c=audio();if(!c||R[d])return;
-  const src=c.createBufferSource();src.buffer=noiseBuf;src.loop=true;src.playbackRate.value=.9+Math.random()*.2;
-  const bp=c.createBiquadFilter();bp.type='bandpass';bp.frequency.value=1800;bp.Q.value=.7;
-  const hum=c.createOscillator();hum.frequency.value=50;const hg=c.createGain();hg.gain.value=.08;
-  const g=c.createGain();g.gain.value=0;
-  src.connect(bp).connect(g);hum.connect(hg).connect(g);g.connect(c.destination);
-  src.start();hum.start();R[d]={src,hum,g};radioLevel(d);
-};
-const radioOff=d=>{if(!R[d])return;try{R[d].src.stop();R[d].hum.stop();R[d].g.disconnect()}catch(e){}R[d]=null};
-const radioLevel=d=>{if(!R[d])return;const lvl=S[d].m?0:S[d].v/100*gain(d)*.16;R[d].g.gain.setTargetAtTime(lvl,ac.currentTime,.05)};
-const radioSync=()=>D.forEach(d=>{if(S[d].r&&playing){if(ac&&ac.state=='suspended')ac.resume();radioOn(d)}else radioOff(d)});
-
-/* ---- volume ---- */
+/* ---- volume and fade ---- */
 const gain=d=>{const x=S.x/100;return d=='A'?Math.min(1,2*(1-x)):Math.min(1,2*x)};
+const setVol=d=>{const p=P[d];if(!p||!ready[d])return;p.setVolume(Math.round(S[d].v*gain(d)*fadeK));S[d].m?p.mute():p.unMute()};
 const apply=d=>{
   const st=S[d];
   $('o'+d).textContent=st.v;$('v'+d).value=st.v;$('w'+d).value=st.v;
   $('v'+d).style.setProperty('--p',st.v+'%');$('w'+d).style.setProperty('--p',st.v+'%');
   $('m'+d).setAttribute('aria-pressed',st.m);$('m'+d).textContent=st.m?'Muted':'Mute';
-  $('r'+d).setAttribute('aria-pressed',st.r);
-  radioLevel(d);
-  const p=P[d];if(!p||!ready[d])return;
-  p.setVolume(Math.round(st.v*gain(d)));
-  st.m?p.mute():p.unMute();
+  setVol(d);
 };
+const setFade=k=>{
+  k=Math.max(0,Math.min(1,k));if(Math.abs(k-fadeK)<.005)return;
+  fadeK=k;document.querySelectorAll('.fade').forEach(f=>f.style.setProperty('--k',(1-k).toFixed(3)));D.forEach(setVol);
+};
+
 const showTimes=()=>{
   for(const d of D){
-    const s=$('s'+d),y=$('y'+d);
-    if(document.activeElement!==s)s.value=S[d].s||d=='B'&&S.lk?fmt(startOf(d)):'';
-    if(document.activeElement!==y)y.value=S[d].y?fmt(S[d].y):'';
+    const fields={s:S[d].s||d=='B'&&S.lk?fmt(startOf(d)):'',y:S[d].y?fmt(S[d].y):'',e:S.ea?fmt(endOf(d)):''};
+    for(const k in fields){const el=$(k+d);if(document.activeElement!==el)el.value=fields[k]}
   }
   $('sB').disabled=S.lk;$('lk').checked=S.lk;
+  if(document.activeElement!==$('fd'))$('fd').value=r1(S.fd);
   const b=startOf('B');
   $('lkInfo').textContent=S.lk?(b<0?`Deck B's sync point comes earlier than A's, so B waits ${fmt(-b)} and then starts from 0:00.`:`Deck B starts at ${fmt(b)}, so ${fmt(S.A.y)} in A and ${fmt(S.B.y)} in B play at the same moment.`):"Turn on to work out deck B's start from deck A's start, so both sync points play at the same moment.";
 };
 
 /* ---- players ---- */
+const poster=d=>{
+  const sc=$('p'+d).parentNode;let el=sc.querySelector('.poster');
+  if(!view||!S[d].id){if(el)el.remove();return}
+  if(!el){el=document.createElement('div');el.className='poster';el.addEventListener('click',toggle);sc.appendChild(el)}
+  el.style.backgroundImage=`url(https://i.ytimg.com/vi/${S[d].id}/hqdefault.jpg)`;el.classList.remove('gone');
+};
+const hidePosters=()=>document.querySelectorAll('.poster').forEach(e=>e.classList.add('gone'));
 const build=d=>{
   const st=S[d];
   $('u'+d).value=st.id?'https://youtu.be/'+st.id:'';
@@ -273,65 +285,78 @@ const build=d=>{
   primed=false;
   if(P[d]&&ready[d]){P[d].cueVideoById({videoId:st.id,startSeconds:Math.max(0,startOf(d))});setTimeout(()=>setTitle(d),800);return}
   const host=$('p'+d);host.className='';host.textContent='';
-  P[d]=new YT.Player('p'+d,{videoId:st.id,playerVars:{playsinline:1,rel:0,controls:view?0:1,start:Math.max(0,Math.floor(startOf(d)))},
+  P[d]=new YT.Player('p'+d,{videoId:st.id,playerVars:{playsinline:1,rel:0,controls:view?0:1,disablekb:view?1:0,start:Math.max(0,Math.floor(startOf(d)))},
     events:{onReady:()=>{ready[d]=true;apply(d);setTitle(d)},onStateChange:e=>{setTitle(d);onState(d,e.data)},
       onError:e=>msg(`Deck ${d}: this video can't be played here (error ${e.data}). Some videos block embedding.`)}});
 };
-const poster=d=>{
-  const sc=$('p'+d).parentNode;let el=sc.querySelector('.poster');
-  if(!view||!S[d].id){if(el)el.remove();return}
-  if(!el){el=document.createElement('div');el.className='poster';el.addEventListener('click',()=>playing?pauseAll():resume());sc.appendChild(el)}
-  el.style.backgroundImage=`url(https://i.ytimg.com/vi/${S[d].id}/hqdefault.jpg)`;el.classList.remove('gone');
-};
-const hidePosters=()=>document.querySelectorAll('.poster').forEach(e=>e.classList.add('gone'));
 const setTitle=d=>{try{const t=P[d].getVideoData().title;if(t)$('t'+d).textContent=t}catch(e){}};
-const live=()=>D.filter(d=>P[d]&&ready[d]&&S[d].id);
-const state=d=>{try{return P[d].getPlayerState()}catch(e){return -1}};
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
 const until=async(f,ms)=>{const t=Date.now();while(!f()&&Date.now()-t<ms)await wait(60);return f()};
+const clearDelays=()=>D.forEach(d=>clearTimeout(delayT[d]));
 
-/* buffer both, park them on their start frames, then release together */
-const startSynced=async()=>{
+/* buffer both at mix time t0, park them, then release together */
+const startAt=async(t0=0,go=true)=>{
   if(busy)return;const ds=live();if(!ds.length)return;
-  busy=true;setPlaying(true);msg('Buffering both clips…');clearTimeout(delayT);
-  const tgt={};ds.forEach(d=>tgt[d]=startOf(d));
-  ds.forEach(d=>{const p=P[d];p.mute();p.seekTo(Math.max(0,tgt[d]),true);p.playVideo()});
-  await until(()=>ds.every(d=>state(d)==1),12000);
-  await wait(400);
+  busy=true;clearDelays();if(go)setPlaying(true);msg(go?'Buffering both clips…':'');
+  const tgt={};ds.forEach(d=>tgt[d]=startOf(d)+t0);
+  const run=ds.filter(d=>tgt[d]>=0);
+  ds.forEach(d=>{P[d].mute();P[d].seekTo(Math.max(0,tgt[d]),true)});
+  if(go){
+    run.forEach(d=>P[d].playVideo());
+    await until(()=>run.every(d=>state(d)==1),12000);
+    await wait(300);
+  }
   ds.forEach(d=>P[d].pauseVideo());
   ds.forEach(d=>P[d].seekTo(Math.max(0,tgt[d]),true));
-  await until(()=>ds.every(d=>state(d)==2),3000);
-  await wait(250);
+  await until(()=>ds.every(d=>state(d)==2||state(d)==5),3000);
+  await wait(200);
+  ended=false;
+  if(S.ea&&S.fd>0){const rem=mixLen()-t0;setFade(rem<S.fd?rem/S.fd:1)}else setFade(1);
   ds.forEach(apply);
-  const lag=ds.includes('B')&&tgt.B<0?-tgt.B:0;
-  ds.forEach(d=>{if(!(d=='B'&&lag))P[d].playVideo()});
-  if(lag)delayT=setTimeout(()=>{if(playing)P.B.playVideo()},lag*1000);
-  primed=true;busy=false;msg('');radioSync();hidePosters();
+  if(go&&playing){
+    ds.forEach(d=>{if(tgt[d]>=0)P[d].playVideo();else delayT[d]=setTimeout(()=>{if(playing)P[d].playVideo()},-tgt[d]*1000)});
+    hidePosters();
+  }
+  primed=true;busy=false;msg('');tick();
 };
 const resume=()=>{
-  const ds=live();if(!ds.length)return;
-  if(!primed)return startSynced();
-  setPlaying(true);const e=ds.includes('B')&&ds.includes('A')?expectedB():0;
-  ds.forEach(d=>{if(!(d=='B'&&e<0))P[d].playVideo()});
-  if(e<0){clearTimeout(delayT);delayT=setTimeout(()=>{if(playing)P.B.playVideo()},-e*1000)}
-  radioSync();
+  if(!live().length)return;
+  if(!primed||ended)return startAt(ended?0:mixTime());
+  setPlaying(true);hidePosters();
+  const t=mixTime();clearDelays();
+  live().forEach(d=>{const e=startOf(d)+t;if(e>=0)P[d].playVideo();else delayT[d]=setTimeout(()=>{if(playing)P[d].playVideo()},-e*1000)});
 };
-const pauseAll=()=>{clearTimeout(delayT);setPlaying(false);live().forEach(d=>P[d].pauseVideo());radioSync()};
-const expectedB=()=>{try{return P.A.getCurrentTime()-startOf('A')+startOf('B')}catch(e){return 0}};
+const pauseAll=()=>{clearDelays();setPlaying(false);live().forEach(d=>P[d].pauseVideo())};
+const toggle=()=>playing?pauseAll():resume();
+const finish=()=>{clearDelays();setPlaying(false);ended=true;live().forEach(d=>P[d].pauseVideo());setFade(S.fd>0?0:1)};
 const onState=(d,s)=>{
   if(busy)return;
-  if(s==0&&live().every(x=>state(x)!=1)){setPlaying(false);primed=false;radioSync()}
+  if(s==0&&live().every(x=>state(x)!=1)){setPlaying(false);primed=false}
 };
-/* drift guard: keep B where A says it should be */
-setInterval(()=>{
-  if(busy||!playing||!primed||live().length<2)return;
-  if(state('A')!=1)return;
-  const e=expectedB();
-  if(e<0)return;
-  if(state('B')!=1)return;
-  const dr=P.B.getCurrentTime()-e;
-  if(Math.abs(dr)>.25)P.B.seekTo(e+.05,true);
-},700);
+
+/* every 100 ms: end and fade; every 700 ms: drift guard */
+let n=0;
+const tick=()=>{
+  const L=mixLen(),t=Math.max(0,mixTime());
+  const sc=$('scr');sc.max=Math.max(.1,r1(L));
+  if(!dragging){sc.value=Math.min(t,L);$('tNow').textContent=clock(Math.min(t,L))}
+  sc.style.setProperty('--p',(L?Math.min(100,(dragging?+sc.value:t)/L*100):0)+'%');
+  $('tLen').textContent=clock(L);
+  if(busy||!playing||!primed)return;
+  if(S.ea){
+    const rem=L-t;
+    if(rem<=0.05){finish();return}
+    if(S.fd>0)setFade(rem<S.fd?rem/S.fd:1);
+  }
+  if(++n%7)return;
+  const m=master();if(state(m)!=1)return;
+  for(const d of live()){
+    if(d==m)continue;const e=startOf(d)+t;
+    if(e<0||state(d)!=1)continue;
+    if(Math.abs(now(d)-e)>.25)P[d].seekTo(e+.05,true);
+  }
+};
+setInterval(tick,100);
 
 const setPlaying=v=>{
   playing=v;
@@ -348,19 +373,36 @@ for(const d of D){
   });
   for(const id of['v'+d,'w'+d])$(id).addEventListener('input',e=>{S[d].v=+e.target.value;apply(d);updateLink()});
   $('m'+d).addEventListener('click',()=>{S[d].m=!S[d].m;apply(d);updateLink()});
-  $('r'+d).addEventListener('click',()=>{S[d].r=!S[d].r;audio();apply(d);radioSync();updateLink()});
   for(const k of['s','y'])$(k+d).addEventListener('change',e=>{S[d][k]=toSec(e.target.value);primed=false;showTimes();updateLink()});
+  $('e'+d).addEventListener('change',e=>{setEnd(d,e.target.value.trim()?toSec(e.target.value):0)});
 }
+const setEnd=(d,t)=>{
+  if(!t){S.ea=0;setFade(1)}
+  else{const ea=t-startOf(d)+startOf('A');if(ea<=startOf('A')){msg("The end has to come after the start.");showTimes();return}S.ea=ea}
+  msg('');showTimes();updateLink();
+};
 document.querySelectorAll('[data-mark]').forEach(b=>b.addEventListener('click',()=>{
   const d=b.dataset.d,k=b.dataset.mark;if(!P[d]||!ready[d])return;
+  const t=r1(now(d));
+  if(k=='e')return setEnd(d,t);
   if(k=='s'&&d=='B'&&S.lk){msg("Deck B's start is worked out from A while sync points are lined up.");return}
-  S[d][k]=r1(P[d].getCurrentTime());primed=false;showTimes();updateLink();
+  S[d][k]=t;primed=false;showTimes();updateLink();
 }));
+$('fd').addEventListener('change',e=>{S.fd=Math.min(60,Math.max(0,toSec(e.target.value)));showTimes();updateLink()});
 $('lk').addEventListener('change',e=>{S.lk=e.target.checked;primed=false;showTimes();updateLink()});
 $('play').addEventListener('click',resume);
 $('pause').addEventListener('click',pauseAll);
-$('restart').addEventListener('click',()=>{primed=false;startSynced()});
-$('vpp').addEventListener('click',()=>playing?pauseAll():resume());
+$('restart').addEventListener('click',()=>{primed=false;setPlaying(true);startAt(0)});
+$('vpp').addEventListener('click',toggle);
+
+/* scrub: both clips move together */
+const scr=$('scr');
+scr.addEventListener('input',()=>{
+  dragging=true;hidePosters();const t=+scr.value;$('tNow').textContent=clock(t);
+  live().forEach(d=>{const e=startOf(d)+t;if(e>=0)P[d].seekTo(e,false)});
+});
+scr.addEventListener('change',()=>{dragging=false;const t=+scr.value;const go=playing;primed=false;startAt(t,go)});
+
 const xf=$('xf');
 const setX=v=>{S.x=v;xf.value=v;D.forEach(apply);updateLink()};
 xf.addEventListener('input',e=>setX(+e.target.value));
@@ -373,7 +415,7 @@ $('copy').addEventListener('click',()=>{updateLink();copy(shareUrl(true),'Share 
 $('copyEdit').addEventListener('click',()=>copy(shareUrl(false),'Edit link copied. It opens this editor with the same mix.'));
 $('preview').addEventListener('click',()=>{location.href=shareUrl(true)});
 
-window.mixer={P,S,startOf};
+window.mixer={P,S,startOf,mixTime,mixLen};
 readState();
 if(view)document.body.classList.add('view');
 xf.value=S.x;setPlaying(false);
